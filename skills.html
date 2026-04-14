@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills — Arkhan Al Hakim Larabe</title>
+  <link rel="stylesheet" href="utppemweb.css" />
+  <style>
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .tool-card {
+      background: rgba(255,255,255,.025);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 16px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    .tool-card:hover {
+      border-color: var(--border2);
+      background: rgba(124,58,237,.06);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(124,58,237,.12);
+    }
+    .tool-icon {
+      font-size: 32px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .tool-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      letter-spacing: 1px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .tool-level {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .tool-level.master { color: #f5d06e; }
+    .tool-level.expert { color: #4ade80; }
+    .tool-level.adept  { color: var(--cyan); }
+    .tool-level.learning { color: var(--rose); }
+
+    .category-title {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: 1px;
+      color: var(--text);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .category-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cur-outer"></div>
+  <div id="cur-inner"></div>
+  <div class="atm-orb orb-1"></div>
+  <div class="atm-orb orb-2"></div>
+  <div class="atm-orb orb-3"></div>
+  <div class="grid-lines"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="page-overlay" id="page-overlay"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="utppemweb.html" class="nav-logo">ARKHAN.DEV</a>
+    <div class="nav-links">
+      <a href="utppemweb.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="skills.html" class="active">Skills</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-badge">Available for Work</div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-bg">SKILLS</div>
+    <div class="page-eyebrow reveal">Kemampuan & Teknologi</div>
+    <h1 class="page-title">
+      <span class="outline reveal d1">MY</span>
+      <span class="filled reveal d2">SKILL</span>
+      <span class="grad reveal d3">SET</span>
+    </h1>
+    <p class="reveal d3" style="font-size:14px; color:var(--muted); max-width:480px; line-height:1.8; margin-top:16px;">
+      Teknologi dan tools yang saya kuasai — terus berkembang setiap harinya.
+    </p>
+  </div>
+
+  <!-- SKILL BARS -->
+  <div class="section" style="padding-top:0;">
+    <div class="sec-num">01</div>
+
+    <!-- FRONTEND -->
+    <div class="category-title reveal">Frontend Development</div>
+    <div class="sk-list" style="margin-bottom:40px;">
+      <div class="sk-row reveal d1">
+        <span class="sk-name">HTML5 / CSS3</span>
+        <div class="sk-track"><div class="sk-bar" data-width="92"></div></div>
+        <span class="sk-pct">92%</span>
+      </div>
+      <div class="sk-row reveal d2">
+        <span class="sk-name">Tailwind CSS</span>
+        <div class="sk-track"><div class="sk-bar" data-width="85"></div></div>
+        <span class="sk-pct">85%</span>
+      </div>
+      <div class="sk-row reveal d3">
+        <span class="sk-name">JavaScript</span>
+        <div class="sk-track"><div class="sk-bar" data-width="78"></div></div>
+        <span class="sk-pct">78%</span>
+      </div>
+      <div class="sk-row reveal d4">
+        <span class="sk-name">Bootstrap</span>
+        <div class="sk-track"><div class="sk-bar" data-width="75"></div></div>
+        <span class="sk-pct">75%</span>
+      </div>
+    </div>
+
+    <!-- DESIGN -->
+    <div class="category-title reveal">Design & Tools</div>
+    <div class="sk-list" style="margin-bottom:40px;">
+      <div class="sk-row reveal d1">
+        <span class="sk-name">UI / UX Design</span>
+        <div class="sk-track"><div class="sk-bar" data-width="72"></div></div>
+        <span class="sk-pct">72%</span>
+      </div>
+      <div class="sk-row reveal d2">
+        <span class="sk-name">Figma</span>
+        <div class="sk-track"><div class="sk-bar" data-width="68"></div></div>
+        <span class="sk-pct">68%</span>
+      </div>
+      <div class="sk-row reveal d3">
+        <span class="sk-name">Responsive Design</span>
+        <div class="sk-track"><div class="sk-bar" data-width="88"></div></div>
+        <span class="sk-pct">88%</span>
+      </div>
+    </div>
+
+    <!-- OTHER -->
+    <div class="category-title reveal">Tools & Lainnya</div>
+    <div class="sk-list" style="margin-bottom:48px;">
+      <div class="sk-row reveal d1">
+        <span class="sk-name">Git & GitHub</span>
+        <div class="sk-track"><div class="sk-bar" data-width="70"></div></div>
+        <span class="sk-pct">70%</span>
+      </div>
+      <div class="sk-row reveal d2">
+        <span class="sk-name">VS Code</span>
+        <div class="sk-track"><div class="sk-bar" data-width="90"></div></div>
+        <span class="sk-pct">90%</span>
+      </div>
+      <div class="sk-row reveal d3">
+        <span class="sk-name">Problem Solving</span>
+        <div class="sk-track"><div class="sk-bar" data-width="82"></div></div>
+        <span class="sk-pct">82%</span>
+      </div>
+    </div>
+
+    <!-- TOOL CARDS -->
+    <div class="sec-label reveal">Teknologi yang Digunakan</div>
+    <div class="sec-title reveal d1" style="margin-bottom:24px;">Tech <em>Stack</em></div>
+    <div class="tools-grid">
+      <div class="tool-card reveal d1">
+        <span class="tool-icon">🌐</span>
+        <div class="tool-name">HTML5</div>
+        <div class="tool-level master">Master</div>
+      </div>
+      <div class="tool-card reveal d2">
+        <span class="tool-icon">🎨</span>
+        <div class="tool-name">CSS3</div>
+        <div class="tool-level master">Master</div>
+      </div>
+      <div class="tool-card reveal d3">
+        <span class="tool-icon">⚡</span>
+        <div class="tool-name">JavaScript</div>
+        <div class="tool-level expert">Expert</div>
+      </div>
+      <div class="tool-card reveal d4">
+        <span class="tool-icon">💨</span>
+        <div class="tool-name">Tailwind</div>
+        <div class="tool-level expert">Expert</div>
+      </div>
+      <div class="tool-card reveal d1">
+        <span class="tool-icon">🅱️</span>
+        <div class="tool-name">Bootstrap</div>
+        <div class="tool-level expert">Expert</div>
+      </div>
+      <div class="tool-card reveal d2">
+        <span class="tool-icon">🖌️</span>
+        <div class="tool-name">Figma</div>
+        <div class="tool-level adept">Adept</div>
+      </div>
+      <div class="tool-card reveal d3">
+        <span class="tool-icon">🐙</span>
+        <div class="tool-name">Git / GitHub</div>
+        <div class="tool-level adept">Adept</div>
+      </div>
+      <div class="tool-card reveal d4">
+        <span class="tool-icon">🔷</span>
+        <div class="tool-name">VS Code</div>
+        <div class="tool-level master">Master</div>
+      </div>
+    </div>
+
+    <!-- LEGEND -->
+    <div class="reveal" style="display:flex; gap:20px; margin-top:20px; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:7px; font-size:11px; color:var(--muted);">
+        <span style="width:8px; height:8px; border-radius:50%; background:#f5d06e; display:inline-block;"></span> Master — Sangat mahir
+      </div>
+      <div style="display:flex; align-items:center; gap:7px; font-size:11px; color:var(--muted);">
+        <span style="width:8px; height:8px; border-radius:50%; background:#4ade80; display:inline-block;"></span> Expert — Mahir
+      </div>
+      <div style="display:flex; align-items:center; gap:7px; font-size:11px; color:var(--muted);">
+        <span style="width:8px; height:8px; border-radius:50%; background:var(--cyan); display:inline-block;"></span> Adept — Cukup mahir
+      </div>
+    </div>
+  </div>
+
+  <!-- FUN FACTS -->
+  <div class="section" style="padding-top:0;">
+    <div class="sec-num" style="top:-10px;">02</div>
+    <div class="sec-label reveal">Hal Seru</div>
+    <div class="sec-title reveal d1">Fun <em>Facts</em></div>
+    <div class="fact-grid">
+      <div class="fact-card reveal d1">
+        <div class="fact-icon">☕</div>
+        <div>
+          <div class="fact-title">Kopi = Bahan Bakar</div>
+          <div class="fact-desc">Tidak ada sesi coding serius yang dimulai tanpa secangkir kopi panas di samping.</div>
+        </div>
+      </div>
+      <div class="fact-card reveal d2">
+        <div class="fact-icon">🎵</div>
+        <div>
+          <div class="fact-title">Coding + Musik</div>
+          <div class="fact-desc">Lebih produktif kalau coding sambil dengerin lo-fi atau musik instrumental.</div>
+        </div>
+      </div>
+      <div class="fact-card reveal d3">
+        <div class="fact-icon">🐛</div>
+        <div>
+          <div class="fact-title">Bug Hunter</div>
+          <div class="fact-desc">Ada kepuasan tersendiri saat berhasil nemuin dan fix bug yang susah banget dicari.</div>
+        </div>
+      </div>
+      <div class="fact-card reveal d4">
+        <div class="fact-icon">📚</div>
+        <div>
+          <div class="fact-title">Self-Taught Spirit</div>
+          <div class="fact-desc">Banyak skill dikuasai dari dokumentasi, YouTube, dan trial-error tanpa kursus formal.</div>
+        </div>
+      </div>
+      <div class="fact-card reveal d1">
+        <div class="fact-icon">🌟</div>
+        <div>
+          <div class="fact-title">Perfeksionis</div>
+          <div class="fact-desc">Susah berhenti kalau tampilan belum benar-benar rapi dan sesuai ekspektasi.</div>
+        </div>
+      </div>
+      <div class="fact-card reveal d2">
+        <div class="fact-icon">🔥</div>
+        <div>
+          <div class="fact-title">Dark Mode Forever</div>
+          <div class="fact-desc">Light mode? Tidak pernah. Dark mode adalah pilihan abadi untuk mata yang sehat.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT STRIP -->
+  <div class="contact-strip">
+    <div class="cstrip-inner reveal">
+      <div>
+        <div class="cstrip-title">MARI BERKOLABORASI</div>
+        <div class="cstrip-sub">Skill saya siap digunakan untuk proyek kamu.</div>
+      </div>
+      <a href="contact.html" class="cstrip-link">Hubungi Saya →</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">ARKHAN.DEV</div>
+    <div class="footer-copy">© 2025 Arkhan Al Hakim Larabe</div>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script src="utppemweb.js"></script>
+</body>
+</html>

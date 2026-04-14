@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Arkhan Al Hakim Larabe</title>
+  <link rel="stylesheet" href="utppemweb.css" />
+  <style>
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 40px;
+      align-items: start;
+    }
+    .social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .social-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 18px;
+      background: rgba(255,255,255,.02);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: all 0.25s;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .social-item:hover {
+      border-color: var(--border2);
+      background: rgba(124,58,237,.06);
+      transform: translateX(6px);
+    }
+    .social-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: rgba(124,58,237,.1);
+      border: 1px solid var(--border2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .social-label {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .social-val {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      margin-top: 1px;
+    }
+    .social-arrow {
+      margin-left: auto;
+      font-size: 16px;
+      color: var(--violet2);
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+    .social-item:hover .social-arrow {
+      opacity: 1;
+      transform: translateX(4px);
+    }
+
+    /* Form success */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .form-success.show { display: block; }
+    .form-success-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+    .form-success h3 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--text);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+    .form-success p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cur-outer"></div>
+  <div id="cur-inner"></div>
+  <div class="atm-orb orb-1"></div>
+  <div class="atm-orb orb-2"></div>
+  <div class="atm-orb orb-3"></div>
+  <div class="grid-lines"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="page-overlay" id="page-overlay"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="utppemweb.html" class="nav-logo">ARKHAN.DEV</a>
+    <div class="nav-links">
+      <a href="utppemweb.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+    <div class="nav-badge">Available for Work</div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-bg">CONTACT</div>
+    <div class="page-eyebrow reveal">Kirim Pesan</div>
+    <h1 class="page-title">
+      <span class="outline reveal d1">LET'S</span>
+      <span class="filled reveal d2">WORK</span>
+      <span class="grad reveal d3">TOGETHER</span>
+    </h1>
+    <p class="reveal d3" style="font-size:14px; color:var(--muted); max-width:480px; line-height:1.8; margin-top:16px;">
+      Punya proyek menarik? Ingin berkolaborasi? Atau sekadar ingin menyapa? — Saya selalu terbuka untuk percakapan baru.
+    </p>
+  </div>
+
+  <!-- CONTACT LAYOUT -->
+  <div class="section" style="padding-top:0;">
+    <div class="sec-num">01</div>
+    <div class="contact-layout">
+
+      <!-- FORM -->
+      <div class="glass-card reveal-left d1">
+        <div style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:3px; color:var(--cyan); text-transform:uppercase; margin-bottom:20px;">
+          ◆ Kirim Pesan
+        </div>
+
+        <!-- Form (connected ke action handler pilihanmu, misal Formspree) -->
+        <div id="contact-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="fname">Nama</label>
+              <input class="form-input" type="text" id="fname" placeholder="Nama kamu" autocomplete="off" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="femail">Email</label>
+              <input class="form-input" type="email" id="femail" placeholder="email@kamu.com" autocomplete="off" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="fsubject">Subjek</label>
+              <input class="form-input" type="text" id="fsubject" placeholder="Tentang apa pesannya?" autocomplete="off" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="fmessage">Pesan</label>
+              <textarea class="form-textarea" id="fmessage" placeholder="Tulis pesanmu di sini..."></textarea>
+            </div>
+          </div>
+          <div style="margin-top:20px;">
+            <button class="btn-primary" id="send-btn" style="width:100%; justify-content:center;" onclick="handleSend()">
+              Kirim Pesan →
+            </button>
+          </div>
+        </div>
+
+        <!-- Success state -->
+        <div class="form-success" id="form-success">
+          <div class="form-success-icon">✅</div>
+          <h3>PESAN TERKIRIM!</h3>
+          <p style="color:var(--muted);">Terima kasih sudah menghubungi saya. Saya akan membalas secepatnya.</p>
+        </div>
+      </div>
+
+      <!-- RIGHT INFO -->
+      <div>
+        <!-- Availability card -->
+        <div class="glass-card reveal-right d1" style="margin-bottom:16px;">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+            <div style="width:10px; height:10px; border-radius:50%; background:var(--green); box-shadow:0 0 10px var(--green); animation:pulseDot 1.5s ease-in-out infinite;"></div>
+            <div style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:2px; color:var(--green);">TERSEDIA SEKARANG</div>
+          </div>
+          <div style="font-family:'Bebas Neue',sans-serif; font-size:22px; color:var(--text); letter-spacing:1px; margin-bottom:6px;">SIAP BERKOLABORASI</div>
+          <div style="font-size:13px; color:var(--muted); line-height:1.7;">Terbuka untuk proyek freelance, kolaborasi tim, atau diskusi ide-ide baru. Response time: dalam 24 jam.</div>
+        </div>
+
+        <!-- Kontak langsung -->
+        <div class="reveal-right d2">
+          <div style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:3px; color:var(--cyan); text-transform:uppercase; margin-bottom:14px;">◆ Temukan Saya</div>
+          <div class="social-links">
+            <a href="mailto:arkhan@email.com" class="social-item">
+              <div class="social-icon">📧</div>
+              <div>
+                <div class="social-label">Email</div>
+                <div class="social-val">arkhan@email.com</div>
+              </div>
+              <div class="social-arrow">→</div>
+            </a>
+            <a href="#" class="social-item">
+              <div class="social-icon">💼</div>
+              <div>
+                <div class="social-label">LinkedIn</div>
+                <div class="social-val">Arkhan Al Hakim</div>
+              </div>
+              <div class="social-arrow">→</div>
+            </a>
+            <a href="#" class="social-item">
+              <div class="social-icon">🐙</div>
+              <div>
+                <div class="social-label">GitHub</div>
+                <div class="social-val">github.com/arkhan</div>
+              </div>
+              <div class="social-arrow">→</div>
+            </a>
+            <a href="#" class="social-item">
+              <div class="social-icon">📸</div>
+              <div>
+                <div class="social-label">Instagram</div>
+                <div class="social-val">@arkhan.dev</div>
+              </div>
+              <div class="social-arrow">→</div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Lokasi -->
+        <div class="glass-card reveal-right d3" style="margin-top:16px;">
+          <div style="font-family:'DM Mono',monospace; font-size:10px; letter-spacing:3px; color:var(--cyan); text-transform:uppercase; margin-bottom:12px;">◆ Lokasi</div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div style="font-size:24px;">📍</div>
+            <div>
+              <div style="font-family:'Bebas Neue',sans-serif; font-size:18px; color:var(--text); letter-spacing:1px;">LAMPUNG, INDONESIA</div>
+              <div style="font-size:12px; color:var(--muted);">WIB (UTC+7) · Remote & Onsite</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FAQ STRIP -->
+  <div class="section" style="padding-top:0;">
+    <div class="sec-num" style="top:-10px;">02</div>
+    <div class="sec-label reveal">Pertanyaan Umum</div>
+    <div class="sec-title reveal d1">FAQ</div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+      <div class="glass-card reveal d1">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:18px; color:var(--text); letter-spacing:0.5px; margin-bottom:8px;">Berapa lama pengerjaan?</div>
+        <div style="font-size:13px; color:var(--muted); line-height:1.7;">Tergantung kompleksitas proyek. Landing page sederhana 3–5 hari, website lengkap 1–3 minggu.</div>
+      </div>
+      <div class="glass-card reveal d2">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:18px; color:var(--text); letter-spacing:0.5px; margin-bottom:8px;">Apakah menerima revisi?</div>
+        <div style="font-size:13px; color:var(--muted); line-height:1.7;">Ya, termasuk revisi sesuai kesepakatan sampai kamu puas dengan hasilnya.</div>
+      </div>
+      <div class="glass-card reveal d3">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:18px; color:var(--text); letter-spacing:0.5px; margin-bottom:8px;">Bisa kerja remote?</div>
+        <div style="font-size:13px; color:var(--muted); line-height:1.7;">Tentu! Saya terbiasa bekerja secara remote dengan komunikasi via WhatsApp, email, atau platform lain.</div>
+      </div>
+      <div class="glass-card reveal d4">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:18px; color:var(--text); letter-spacing:0.5px; margin-bottom:8px;">Teknologi apa yang digunakan?</div>
+        <div style="font-size:13px; color:var(--muted); line-height:1.7;">HTML, CSS, JavaScript, Tailwind CSS, dan Figma untuk desain. Bisa disesuaikan kebutuhan proyekmu.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-logo">ARKHAN.DEV</div>
+    <div class="footer-copy">© 2025 Arkhan Al Hakim Larabe</div>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script src="utppemweb.js"></script>
+  <script>
+    function handleSend() {
+      const name    = document.getElementById('fname').value.trim();
+      const email   = document.getElementById('femail').value.trim();
+      const subject = document.getElementById('fsubject').value.trim();
+      const message = document.getElementById('fmessage').value.trim();
+
+      if (!name || !email || !message) {
+        // Simple shake animation on empty fields
+        [document.getElementById('fname'), document.getElementById('femail'), document.getElementById('fmessage')].forEach(el => {
+          if (!el.value.trim()) {
+            el.style.borderColor = 'var(--rose)';
+            el.style.animation = 'shake .3s ease';
+            setTimeout(() => {
+              el.style.borderColor = '';
+              el.style.animation = '';
+            }, 500);
+          }
+        });
+        return;
+      }
+
+      // Show success (in real project, connect to Formspree or EmailJS)
+      document.getElementById('contact-form').style.display = 'none';
+      document.getElementById('form-success').classList.add('show');
+    }
+  </script>
+  <style>
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25%       { transform: translateX(-6px); }
+      75%       { transform: translateX(6px); }
+    }
+  </style>
+</body>
+</html>

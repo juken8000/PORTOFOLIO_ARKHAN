@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arkhan Al Hakim Larabe — Portfolio</title>
+  <link rel="stylesheet" href="utppemweb.css" />
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div id="cur-outer"></div>
+  <div id="cur-inner"></div>
+
+  <!-- ATMOSPHERE -->
+  <div class="atm-orb orb-1"></div>
+  <div class="atm-orb orb-2"></div>
+  <div class="atm-orb orb-3"></div>
+  <div class="grid-lines"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <!-- PAGE TRANSITION -->
+  <div class="page-overlay" id="page-overlay"></div>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav class="navbar">
+    <a href="utppemweb.html" class="nav-logo">ARKHAN.DEV</a>
+    <div class="nav-links">
+      <a href="utppemweb.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-badge">Available for Work</div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section style="position:relative; z-index:10; padding:64px 40px 48px; max-width:1100px; margin:0 auto; min-height:82vh; display:flex; flex-direction:column; justify-content:center;">
+
+    <!-- BIG DECORATIVE BG TEXT -->
+    <div style="position:absolute; top:0; left:-10px; font-family:'Bebas Neue',sans-serif; font-size:190px; line-height:.85; color:transparent; -webkit-text-stroke:1px rgba(124,58,237,0.08); pointer-events:none; user-select:none; letter-spacing:-4px; animation:bgDrift 20s ease-in-out infinite; overflow:hidden; white-space:nowrap;">ARKHAN</div>
+
+    <div style="display:grid; grid-template-columns:1fr 300px; gap:36px; align-items:center; position:relative; z-index:2;">
+
+      <!-- LEFT TEXT -->
+      <div>
+        <div class="reveal" style="font-family:'DM Mono',monospace; font-size:11px; letter-spacing:2px; color:var(--cyan); margin-bottom:20px; display:flex; align-items:center; gap:8px;">
+          <span style="animation:pulseDot 1s step-end infinite;">_</span> Portfolio 2025 · Lampung, Indonesia
+        </div>
+
+        <h1 style="font-family:'Bebas Neue',sans-serif; font-size:84px; line-height:.88; letter-spacing:1px; margin-bottom:24px;">
+          <span class="reveal d1" style="-webkit-text-stroke:2px var(--violet2); color:transparent; display:block;">ARKHAN</span>
+          <span class="reveal d2" style="color:var(--text); display:block;">AL HAKIM</span>
+          <span class="reveal d3" style="background:linear-gradient(90deg,var(--violet2),var(--cyan)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; display:block;">LARABE</span>
+        </h1>
+
+        <div class="reveal d2" style="display:flex; gap:20px; align-items:flex-start; margin-bottom:28px;">
+          <div style="width:2px; min-height:80px; background:linear-gradient(180deg,var(--violet),transparent); flex-shrink:0; margin-top:4px;"></div>
+          <p style="font-size:14px; line-height:1.85; color:var(--muted); max-width:420px;">
+            Mahasiswa Ilmu Komputer di Universitas Lampung yang membangun pengalaman digital yang tidak bisa dilupakan. Kode yang bersih, desain yang tajam, hasil yang berkesan.
+          </p>
+        </div>
+
+        <div class="reveal d3" style="display:flex; gap:12px;">
+          <a href="projects.html" class="btn-primary">Lihat Proyek →</a>
+          <a href="contact.html" class="btn-ghost">Hubungi Saya</a>
+        </div>
+      </div>
+
+      <!-- RIGHT — ID CARD -->
+      <div class="id-card reveal-right d2">
+        <div style="font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; color:var(--violet2); background:rgba(124,58,237,.1); border:1px solid rgba(124,58,237,.2); padding:3px 10px; border-radius:4px; display:inline-block; margin-bottom:16px;">DEV · ID #AKL-2025</div>
+
+        <!-- Avatar placeholder -->
+        <div style="width:80px; height:80px; border-radius:10px; background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(34,211,238,.1)); border:1px solid var(--border2); display:flex; align-items:center; justify-content:center; margin-bottom:14px; position:relative; overflow:hidden;">
+          <svg width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="rgba(167,139,250,.5)" stroke-width="1.5" aria-hidden="true">
+            <circle cx="24" cy="16" r="10"/><path d="M6 44c0-9.94 8.06-18 18-18s18 8.06 18 18"/>
+          </svg>
+        </div>
+
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:20px; letter-spacing:1px; color:var(--text); line-height:1;">ARKHAN AL HAKIM</div>
+        <div style="font-size:10px; color:var(--cyan); letter-spacing:2px; text-transform:uppercase; margin:3px 0 16px;">Full-Stack Developer</div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px;">
+          <div style="background:rgba(124,58,237,.06); border:1px solid var(--border); border-radius:7px; padding:9px 11px;">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:22px; color:var(--text); line-height:1;">12<span style="font-size:14px; color:var(--violet2);">+</span></div>
+            <div style="font-size:10px; color:var(--muted); margin-top:2px;">Proyek</div>
+          </div>
+          <div style="background:rgba(124,58,237,.06); border:1px solid var(--border); border-radius:7px; padding:9px 11px;">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:22px; color:var(--text); line-height:1;">3<span style="font-size:14px; color:var(--violet2);">+</span></div>
+            <div style="font-size:10px; color:var(--muted); margin-top:2px;">Tahun</div>
+          </div>
+          <div style="background:rgba(124,58,237,.06); border:1px solid var(--border); border-radius:7px; padding:9px 11px;">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:22px; color:var(--text); line-height:1;">6<span style="font-size:14px; color:var(--violet2);">+</span></div>
+            <div style="font-size:10px; color:var(--muted); margin-top:2px;">Teknologi</div>
+          </div>
+          <div style="background:rgba(124,58,237,.06); border:1px solid var(--border); border-radius:7px; padding:9px 11px;">
+            <div style="font-family:'Bebas Neue',sans-serif; font-size:22px; color:var(--text); line-height:1;">100<span style="font-size:14px; color:var(--violet2);">%</span></div>
+            <div style="font-size:10px; color:var(--muted); margin-top:2px;">Dedikasi</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ MARQUEE ═══ -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <div class="marquee-item">HTML / CSS</div>
+      <div class="marquee-item">JavaScript</div>
+      <div class="marquee-item">Tailwind CSS</div>
+      <div class="marquee-item">UI / UX Design</div>
+      <div class="marquee-item">Git & GitHub</div>
+      <div class="marquee-item">Figma</div>
+      <div class="marquee-item">Responsive Design</div>
+      <div class="marquee-item">Web Animation</div>
+      <!-- duplicate for seamless loop -->
+      <div class="marquee-item">HTML / CSS</div>
+      <div class="marquee-item">JavaScript</div>
+      <div class="marquee-item">Tailwind CSS</div>
+      <div class="marquee-item">UI / UX Design</div>
+      <div class="marquee-item">Git & GitHub</div>
+      <div class="marquee-item">Figma</div>
+      <div class="marquee-item">Responsive Design</div>
+      <div class="marquee-item">Web Animation</div>
+    </div>
+  </div>
+
+  <!-- ═══ SKILLS PREVIEW ═══ -->
+  <div class="section">
+    <div class="sec-num">01</div>
+    <div class="sec-label reveal">Kemampuan</div>
+    <div class="sec-title reveal d1">My <em>Skill</em> Set</div>
+
+    <div class="sk-list">
+      <div class="sk-row reveal d1">
+        <span class="sk-name">HTML / CSS</span>
+        <div class="sk-track"><div class="sk-bar" data-width="92"></div></div>
+        <span class="sk-pct">92%</span>
+      </div>
+      <div class="sk-row reveal d2">
+        <span class="sk-name">Tailwind CSS</span>
+        <div class="sk-track"><div class="sk-bar" data-width="85"></div></div>
+        <span class="sk-pct">85%</span>
+      </div>
+      <div class="sk-row reveal d3">
+        <span class="sk-name">JavaScript</span>
+        <div class="sk-track"><div class="sk-bar" data-width="78"></div></div>
+        <span class="sk-pct">78%</span>
+      </div>
+      <div class="sk-row reveal d4">
+        <span class="sk-name">UI / UX Design</span>
+        <div class="sk-track"><div class="sk-bar" data-width="72"></div></div>
+        <span class="sk-pct">72%</span>
+      </div>
+      <div class="sk-row reveal d5">
+        <span class="sk-name">Figma</span>
+        <div class="sk-track"><div class="sk-bar" data-width="68"></div></div>
+        <span class="sk-pct">68%</span>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;" class="reveal d5">
+      <a href="skills.html" class="btn-ghost">Lihat Semua Skills →</a>
+    </div>
+  </div>
+
+  <!-- ═══ PROJECTS PREVIEW ═══ -->
+  <div class="section" style="padding-top:0;">
+    <div class="sec-num" style="top:-10px;">02</div>
+    <div class="sec-label reveal">Karya Terbaik</div>
+    <div class="sec-title reveal d1">Recent <em>Projects</em></div>
+
+    <div class="proj-grid">
+      <div class="p-card tall reveal-left d1">
+        <div class="p-card-glow"></div>
+        <div class="p-num">01</div>
+        <div class="p-tag">Featured</div>
+        <div class="p-title">Portfolio Website v2</div>
+        <div class="p-desc">Redesign total website portofolio pribadi dengan konsep dark luxury, animasi smooth, dan layout yang memorable. Dibangun dari nol menggunakan HTML, CSS, dan JavaScript vanilla.</div>
+        <div class="p-pills">
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+          <span class="pill">JavaScript</span>
+          <span class="pill">Figma</span>
+        </div>
+        <div class="p-arrow">→</div>
+      </div>
+
+      <div class="p-card reveal d2">
+        <div class="p-card-glow"></div>
+        <div class="p-num">02</div>
+        <div class="p-tag">Frontend</div>
+        <div class="p-title">Landing Page UI</div>
+        <div class="p-desc">Landing page modern dengan komponen interaktif dan animasi scroll yang smooth.</div>
+        <div class="p-pills">
+          <span class="pill">Tailwind</span>
+          <span class="pill">JavaScript</span>
+        </div>
+        <div class="p-arrow">→</div>
+      </div>
+
+      <div class="p-card reveal d3">
+        <div class="p-card-glow"></div>
+        <div class="p-num">03</div>
+        <div class="p-tag">UI Design</div>
+        <div class="p-title">Dashboard App</div>
+        <div class="p-desc">Dashboard analytics dengan dark theme dan visualisasi data yang bersih.</div>
+        <div class="p-pills">
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+        </div>
+        <div class="p-arrow">→</div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;" class="reveal d4">
+      <a href="projects.html" class="btn-ghost">Lihat Semua Proyek →</a>
+    </div>
+  </div>
+
+  <!-- ═══ CONTACT STRIP ═══ -->
+  <div class="contact-strip">
+    <div class="cstrip-inner reveal">
+      <div>
+        <div class="cstrip-title">ADA PROYEK? MARI KERJA SAMA</div>
+        <div class="cstrip-sub">Terbuka untuk kolaborasi, freelance, dan peluang baru.</div>
+      </div>
+      <a href="contact.html" class="cstrip-link">arkhan@email.com →</a>
+    </div>
+  </div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="footer-logo">ARKHAN.DEV</div>
+    <div class="footer-copy">© 2025 Arkhan Al Hakim Larabe</div>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script src="utppemweb.js"></script>
+</body>
+</html>

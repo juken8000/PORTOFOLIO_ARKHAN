@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Arkhan Al Hakim Larabe</title>
+  <link rel="stylesheet" href="utppemweb.css" />
+  <style>
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .filter-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 99px;
+      border: 1px solid rgba(167,139,250,0.2);
+      background: transparent;
+      color: rgba(240,234,255,0.45);
+      transition: all 0.2s;
+      cursor: none;
+    }
+    .filter-btn.on,
+    .filter-btn:hover {
+      border-color: var(--violet2);
+      color: var(--text);
+      background: rgba(124,58,237,0.1);
+    }
+
+    /* ── PROJECTS GRID ── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .pj-card.featured { grid-column: span 2; }
+
+    /* ── CARD BASE ── */
+    .pj-card {
+      position: relative;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(167,139,250,0.15);
+      border-radius: 14px;
+      padding: 28px;
+      overflow: hidden;
+      transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+      display: flex;
+      flex-direction: column;
+    }
+    .pj-card:hover {
+      border-color: rgba(124,58,237,0.5);
+      background: rgba(124,58,237,0.07);
+      transform: translateY(-6px);
+      box-shadow: 0 28px 64px rgba(124,58,237,0.18);
+    }
+
+    /* corner brackets */
+    .pj-card::before, .pj-card::after {
+      content: '';
+      position: absolute;
+      width: 14px; height: 14px;
+    }
+    .pj-card::before {
+      top: -1px; left: -1px;
+      border-top: 2px solid rgba(124,58,237,0.45);
+      border-left: 2px solid rgba(124,58,237,0.45);
+    }
+    .pj-card::after {
+      bottom: -1px; right: -1px;
+      border-bottom: 2px solid rgba(124,58,237,0.45);
+      border-right: 2px solid rgba(124,58,237,0.45);
+    }
+
+    /* glow blob */
+    .pj-glow {
+      position: absolute;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,58,237,0.1), transparent 70%);
+      top: -70px; right: -70px;
+      pointer-events: none;
+      transition: transform 0.5s;
+    }
+    .pj-card:hover .pj-glow { transform: scale(1.8); }
+
+    /* big bg number */
+    .pj-bg-num {
+      position: absolute;
+      bottom: 14px; right: 20px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 56px;
+      line-height: 1;
+      color: rgba(167,139,250,0.06);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .pj-header { margin-bottom: 14px; }
+    .pj-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .pj-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(34,211,238,0.08);
+      border: 1px solid rgba(34,211,238,0.22);
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+    .pj-tag.gold {
+      color: #f5d06e;
+      background: rgba(245,208,110,0.07);
+      border-color: rgba(245,208,110,0.22);
+    }
+    .pj-tag.wip {
+      color: #facc15;
+      background: rgba(250,204,21,0.07);
+      border-color: rgba(250,204,21,0.22);
+    }
+    .pj-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: rgba(167,139,250,0.3);
+    }
+    .pj-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 26px;
+      letter-spacing: 0.5px;
+      color: var(--text);
+      line-height: 1.1;
+    }
+
+    /* mockup strip (featured only) */
+    .pj-mockup {
+      width: 100%;
+      height: 120px;
+      background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(34,211,238,0.04));
+      border: 1px solid rgba(167,139,250,0.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 14px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .pj-mockup::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(124,58,237,0.03) 3px,rgba(124,58,237,0.03) 4px);
+    }
+    .pj-mockup-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 38px;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, var(--violet2), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative; z-index: 1;
+    }
+
+    .pj-desc {
+      font-size: 13px;
+      line-height: 1.78;
+      color: rgba(240,234,255,0.5);
+      flex: 1;
+      margin-bottom: 16px;
+    }
+
+    .pj-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .pj-pill {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: rgba(167,139,250,0.6);
+      background: rgba(124,58,237,0.08);
+      border: 1px solid rgba(124,58,237,0.14);
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .pj-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      border-top: 1px solid rgba(167,139,250,0.08);
+      margin-top: auto;
+    }
+    .pj-status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: #4ade80;
+    }
+    .pj-status::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 7px #4ade80;
+    }
+    .pj-status.in-progress { color: #facc15; }
+    .pj-status.in-progress::before {
+      background: #facc15;
+      box-shadow: 0 0 7px #facc15;
+      animation: pulseDot 1s ease-in-out infinite;
+    }
+    .pj-link {
+      font-size: 12px;
+      color: var(--violet2);
+      font-weight: 500;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: gap 0.2s, color 0.2s;
+    }
+    .pj-link:hover { gap: 9px; color: var(--cyan); }
+
+    /* ── STATS ── */
+    .proj-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 48px;
+    }
+    .ps-box {
+      background: rgba(124,58,237,0.06);
+      border: 1px solid rgba(167,139,250,0.15);
+      border-radius: 10px;
+      padding: 20px 16px;
+      text-align: center;
+      transition: all 0.25s;
+    }
+    .ps-box:hover { background: rgba(124,58,237,0.12); transform: translateY(-4px); }
+    .ps-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 38px;
+      color: var(--text);
+      line-height: 1;
+    }
+    .ps-num span { font-size: 22px; color: var(--violet2); }
+    .ps-lbl { font-size: 11px; color: rgba(240,234,255,0.4); margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+  <div id="cur-outer"></div>
+  <div id="cur-inner"></div>
+  <div class="atm-orb orb-1"></div>
+  <div class="atm-orb orb-2"></div>
+  <div class="atm-orb orb-3"></div>
+  <div class="grid-lines"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <div class="page-overlay" id="page-overlay"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="utppemweb.html" class="nav-logo">ARKHAN.DEV</a>
+    <div class="nav-links">
+      <a href="utppemweb.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html" class="active">Projects</a>
+      <a href="skills.html">Skills</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-badge">Available for Work</div>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-bg">WORKS</div>
+    <div class="page-eyebrow reveal">Portofolio Karya</div>
+    <h1 class="page-title">
+      <span class="outline reveal d1">MY</span>
+      <span class="filled reveal d2">RECENT</span>
+      <span class="grad reveal d3">PROJECTS</span>
+    </h1>
+    <p class="reveal d4" style="font-size:14px; color:rgba(240,234,255,0.5); max-width:500px; line-height:1.85; margin-top:16px;">
+      Kumpulan proyek yang pernah saya kerjakan — dari web design, frontend development, hingga UI/UX. Setiap proyek adalah cerita tersendiri.
+    </p>
+  </div>
+
+  <!-- STATS ROW -->
+  <div class="section" style="padding-top:0; padding-bottom:24px;">
+    <div class="proj-stats">
+      <div class="ps-box reveal d1">
+        <div class="ps-num">5<span>+</span></div>
+        <div class="ps-lbl">Total Proyek</div>
+      </div>
+      <div class="ps-box reveal d2">
+        <div class="ps-num">3<span>+</span></div>
+        <div class="ps-lbl">Web Design</div>
+      </div>
+      <div class="ps-box reveal d3">
+        <div class="ps-num">2<span>+</span></div>
+        <div class="ps-lbl">UI / UX</div>
+      </div>
+      <div class="ps-box reveal d4">
+        <div class="ps-num">100<span>%</span></div>
+        <div class="ps-lbl">Selesai Tepat Waktu</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS SECTION -->
+  <div class="section" style="padding-top:0;">
+    <div class="sec-num">01</div>
+
+    <!-- FILTER BUTTONS -->
+    <div class="filter-bar reveal">
+      <button class="filter-btn on" data-filter="all">✦ Semua</button>
+      <button class="filter-btn" data-filter="web">Web Design</button>
+      <button class="filter-btn" data-filter="frontend">Frontend</button>
+      <button class="filter-btn" data-filter="ui">UI / UX</button>
+    </div>
+
+    <!-- PROJECT CARDS -->
+    <div class="projects-grid">
+
+      <!-- 01 FEATURED -->
+      <div class="pj-card featured reveal-left d1" data-cat="web frontend">
+        <div class="pj-glow"></div>
+        <div class="pj-bg-num">01</div>
+        <div class="pj-header">
+          <div class="pj-meta">
+            <div class="pj-tag gold">✦ Featured Project</div>
+            <div class="pj-year">2025</div>
+          </div>
+          <div class="pj-title">Portfolio Website v2</div>
+        </div>
+        <div class="pj-mockup">
+          <div class="pj-mockup-label">ARKHAN.DEV</div>
+        </div>
+        <div class="pj-desc">
+          Redesign total website portofolio pribadi dengan konsep <span style="color:var(--violet2)">dark luxury</span>. Dilengkapi custom cursor interaktif, partikel canvas yang bereaksi terhadap mouse, scroll reveal animations, smooth page transition, dan skill bar animated. Dibangun dari nol dengan HTML, CSS murni, dan JavaScript vanilla.
+        </div>
+        <div class="pj-pills">
+          <span class="pj-pill">HTML5</span>
+          <span class="pj-pill">CSS3</span>
+          <span class="pj-pill">JavaScript</span>
+          <span class="pj-pill">Canvas API</span>
+          <span class="pj-pill">Figma</span>
+        </div>
+        <div class="pj-footer">
+          <div class="pj-status">Completed</div>
+          <a href="#" class="pj-link">Lihat Demo →</a>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="pj-card reveal d2" data-cat="frontend">
+        <div class="pj-glow"></div>
+        <div class="pj-bg-num">02</div>
+        <div class="pj-header">
+          <div class="pj-meta">
+            <div class="pj-tag">Frontend</div>
+            <div class="pj-year">2025</div>
+          </div>
+          <div class="pj-title">Landing Page UI</div>
+        </div>
+        <div class="pj-desc">
+          Landing page modern dengan hero section animasi, sticky navbar, dan komponen interaktif. Fully responsive di semua ukuran layar menggunakan Tailwind CSS.
+        </div>
+        <div class="pj-pills">
+          <span class="pj-pill">HTML</span>
+          <span class="pj-pill">Tailwind CSS</span>
+          <span class="pj-pill">JavaScript</span>
+        </div>
+        <div class="pj-footer">
+          <div class="pj-status">Completed</div>
+          <a href="#" class="pj-link">Lihat Demo →</a>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="pj-card reveal d1" data-cat="ui">
+        <div class="pj-glow"></div>
+        <div class="pj-bg-num">03</div>
+        <div class="pj-header">
+          <div class="pj-meta">
+            <div class="pj-tag">UI / UX</div>
+            <div class="pj-year">2024</div>
+          </div>
+          <div class="pj-title">Dashboard Analytics</div>
+        </div>
+        <div class="pj-desc">
+          Dashboard monitoring data dengan dark theme premium. Statistik, grafik, dan card informasi dengan layout bersih dan mudah dibaca.
+        </div>
+        <div class="pj-pills">
+          <span class="pj-pill">HTML</span>
+          <span class="pj-pill">CSS</span>
+          <span class="pj-pill">Figma</span>
+        </div>
+        <div class="pj-footer">
+          <div class="pj-status">Completed</div>
+          <a href="#" class="pj-link">Lihat Demo →</a>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="pj-card reveal d2" data-cat="web">
+        <div class="pj-glow"></div>
+        <div class="pj-bg-num">04</div>
+        <div class="pj-header">
+          <div class="pj-meta">
+            <div class="pj-tag">Web Design</div>
+            <div class="pj-year">2024</div>
+          </div>
+          <div class="pj-title">Company Profile Website</div>
+        </div>
+        <div class="pj-desc">
+          Website company profile untuk UKM lokal. Desain modern, responsif, lengkap dengan section About, Services, Gallery, dan Contact Form.
+        </div>
+        <div class="pj-pills">
+          <span class="pj-pill">HTML</span>
+          <span class="pj-pill">CSS</span>
+          <span class="pj-pill">Bootstrap</span>
+          <span class="pj-pill">JavaScript</span>
+        </div>
+        <div class="pj-footer">
+          <div class="pj-status">Completed</div>
+          <a href="#" class="pj-link">Lihat Demo →</a>
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div class="pj-card reveal d3" data-cat="frontend ui">
+        <div class="pj-glow"></div>
+        <div class="pj-bg-num">05</div>
+        <div class="pj-header">
+          <div class="pj-meta">
+            <div class="pj-tag">Frontend · UI</div>
+            <div class="pj-year">2024</div>
+          </div>
+          <div class="pj-title">Interactive To-Do App</div>
+        </div>
+        <div class="pj-desc">
+          Aplikasi to-do list dengan fitur tambah, hapus, tandai selesai, filter status, dan auto-save via localStorage agar data tidak hilang.
+        </div>
+        <div class="pj-pills">
+          <span class="pj-pill">HTML</span>
+          <span class="pj-pill">CSS</span>
+          <span class="pj-pill">JavaScript</span>
+          <span class="pj-pill">localStorage</span>
+        </div>
+        <div class="pj-footer">
+          <div class="pj-status">Completed</div>
+          <a href="#" class="pj-link">Lihat Demo →</a>
+        </div>
+      </div>
+
+      <!-- 06 IN PROGRESS -->
+      <div class="pj-card reveal d4" data-cat="web frontend ui">
+        <div class="pj-glow"></div>
+        <div class="pj-bg-num">06</div>
+        <div class="pj-header">
+          <div class="pj-meta">
+            <div class="pj-tag wip">⚙ In Progress</div>
+            <div class="pj-year">2025</div>
+          </div>
+          <div class="pj-title">E-Commerce UI Kit</div>
+        </div>
+        <div class="pj-desc">
+          UI kit toko online lengkap dengan halaman produk, keranjang belanja, dan checkout. Sedang dalam pengembangan aktif menggunakan Tailwind CSS.
+        </div>
+        <div class="pj-pills">
+          <span class="pj-pill">HTML</span>
+          <span class="pj-pill">Tailwind</span>
+          <span class="pj-pill">JavaScript</span>
+        </div>
+        <div class="pj-footer">
+          <div class="pj-status in-progress">In Progress</div>
+          <span style="font-size:11px; color:rgba(240,234,255,0.25); font-family:'DM Mono',monospace;">coming soon...</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONTACT STRIP -->
+  <div class="contact-strip">
+    <div class="cstrip-inner reveal">
+      <div>
+        <div class="cstrip-title">PUNYA PROYEK UNTUK SAYA?</div>
+        <div class="cstrip-sub">Mari diskusikan ide kamu — saya siap membantu mewujudkannya.</div>
+      </div>
+      <a href="contact.html" class="cstrip-link">Mulai Diskusi →</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-logo">ARKHAN.DEV</div>
+    <div class="footer-copy">© 2025 Arkhan Al Hakim Larabe</div>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </footer>
+
+  <script src="utppemweb.js"></script>
+  <script>
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on'));
+        btn.classList.add('on');
+        const filter = btn.dataset.filter;
+        document.querySelectorAll('.pj-card[data-cat]').forEach(card => {
+          const match = filter === 'all' || card.dataset.cat.includes(filter);
+          card.style.transition    = 'opacity 0.3s, transform 0.3s';
+          card.style.opacity       = match ? '1'    : '0.15';
+          card.style.transform     = match ? ''     : 'scale(0.97)';
+          card.style.pointerEvents = match ? 'auto' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
